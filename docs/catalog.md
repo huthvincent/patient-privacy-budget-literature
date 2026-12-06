@@ -1,0 +1,59 @@
+# Annotated literature catalog
+
+**English** · [简体中文](catalog.zh-CN.md)
+
+This catalog covers individual privacy accounting and repeated aggregate releases from clinical databases. It includes original research, standards and platform policy, and uses the [reference register](../references.tsv) for full titles and identifiers.
+
+## 1. What is a patient's privacy budget?
+
+| ID | Source | What it establishes | How to use it here |
+| --- | --- | --- | --- |
+| 01 | Dwork, McSherry, Nissim and Smith (2006), TCC. [Calibrating Noise to Sensitivity](https://doi.org/10.1007/11681878_14) | A foundational way to design randomised analysis around how much one protected unit can affect a statistic. | Define the protected unit and the observable transcript before treating any account as a formal privacy budget. |
+| 02 | Jorgensen, Yu and Cormode (2015), ICDE. [Personalized Differential Privacy](https://doi.org/10.1109/ICDE.2015.7113353) | Gives different people formally defined privacy preferences and studies mechanisms for aggregate answers. | Cite for heterogeneous privacy allowances. The privacy preference is part of the formal model. A charge based only on the size of the returned group is an exposure score. |
+| 03 | Feldman and Zrnic (2021), NeurIPS. [Individual Privacy Accounting via a Rényi Filter](https://proceedings.neurips.cc/paper_files/paper/2021/hash/ec7f346604f518906d35ef0492709f78-Abstract.html) | Bounds a participant's cumulative loss across adaptive analyses by tracking a bound on that individual's contribution to loss. An individual filter can limit participation under the stated mechanism and assumptions. | A landmark for cumulative privacy accounting at the level of individual contributors. It gives a formal comparison for the idea of tracking and eventually limiting participation. It supplies no estimate of clinical bias from excluding patients. |
+| 04 | Soria-Comas, Domingo-Ferrer, Sánchez and Megías (2017), IEEE TIFS. [Individual Differential Privacy](https://doi.org/10.1109/TIFS.2017.2663337) | Proposes a relaxed, dataset-local privacy definition with improved utility in the examples studied. | Read to disambiguate the term *individual DP*. Check which neighbouring datasets the model covers before comparing its guarantee to a personalized DP budget or an individual Rényi filter. |
+| 05 | Rogers, Roth, Ullman and Vadhan (2016), NeurIPS. [Privacy Odometers and Filters](https://papers.neurips.cc/paper_files/paper/2016/hash/58c54802a9fb9526cd0923353a34a7ae-Abstract.html) | Distinguishes tracking loss from stopping under a budget when parameters can be chosen adaptively. | Useful if a later request or release alternative is chosen after earlier releases. State what budget is fixed in advance and how adaptive choices are accounted for. |
+| 06 | Near, Darais, Lefkovitz and Howarth (2025), NIST SP 800-226. [Evaluating Differential Privacy Guarantees](https://csrc.nist.gov/pubs/sp/800/226/final) | Provides a checklist for the privacy unit, neighbouring datasets, parameters and practical deployment assumptions. | Use one patient's eligible records as the unit where appropriate, even when a patient has repeated visits. Specify what outputs and observable decisions are covered. |
+| 07 | Wilson et al. (2020), PoPETs. [Differentially Private SQL with Bounded User Contribution](https://petsymposium.org/popets/2020/popets-2020-0025.php) | Implements protected SQL aggregations with contribution limits for an individual who can contribute many rows. | Direct precedent for patient-level contribution bounds in a relational workload. Here the SQL operator's data subject and the researcher submitting a query are different roles. |
+
+## 2. What if answers from multiple analysts are combined?
+
+| ID | Source | What it establishes | How to use it here |
+| --- | --- | --- | --- |
+| 08 | Zhang and He (2023), PACMMOD, presented at SIGMOD 2024. [DProvDB](https://doi.org/10.1145/3626761) | Tracks losses attributed to multiple analysts while enforcing a global privacy constraint. The design addresses pooling by analysts in the stated model. | Closest database precedent for the multi-account question. The paper defines adjacency over a single tuple. Analyst-level provenance tells who obtained an answer. A patient-level guarantee also requires the correct data-subject adjacency and accounting over the jointly visible releases. |
+| 09 | Kenthapadi, Mishra and Nissim (2005), PODS. [Simulatable Auditing](https://doi.org/10.1145/1065167.1065183) | Formalises why the decision to deny a query can itself convey information and studies auditing where denials reveal no additional information under the model. | Include released estimates, refusals and visible recommendations when stating the gatekeeper's disclosure boundary. Treat confidential-data-dependent previews as part of the observable interface. |
+| 10 | Jin et al. (2024), ACM CCS. [Elephants Do Not Forget](https://doi.org/10.1145/3658644.3670281) | Studies state continuity for a differential privacy budget and keeps a provable release guarantee across the specified interruptions. | A reference for keeping spend and releases consistent after restart, with explicitly stated trust assumptions. A persistent local ledger is implementation evidence. Its privacy claim still depends on the release mechanism. |
+| 11 | Boxwala et al. (2011), JAMIA. [Suspicious Access to Electronic Health Records](https://pubmed.ncbi.nlm.nih.gov/21672912/) | Uses EHR access records, organisation context, and privacy-officer adjudication to study detection of suspicious access. | Clinical precedent for using activity logs to prioritise human review. The evaluation concerns EHR access events. A finding about coordinated analysis of aggregate outputs would require its own references and adjudication. |
+
+## 3. What do clinical platforms actually do?
+
+| ID | Source | What it establishes | How to use it here |
+| --- | --- | --- | --- |
+| 12 | Yale Biomedical Informatics & Computing, institutional guidance. [SlicerDicer](https://medicine.yale.edu/ybic/research-informatics-office/data-resources-services/self-service-tools/slicerdicer/) | Yale describes an Epic self-service tool for exploring de-identified data and generating summary cohort counts. | Use as a workflow setting for repeated clinician requests. The public page gives workflow and access context. Technical privacy guarantees need a separate source. |
+| 13 | All of Us Research Program, institutional policy. [Data and Statistics Dissemination Policy](https://support.researchallofus.org/hc/en-us/articles/22346276580372-Data-and-Statistics-Dissemination-Policy) | Sets dissemination rules for small participant counts and information that can derive them. It describes permitted protection approaches and an exception process. | Check the current egress policy and its examples directly. Its specific prohibition on directly distributing counts 1–20 requires care when interpreting a prototype threshold of 20. |
+| 14 | OpenSAFELY, institutional workflow. [Review Process for Release Requests](https://docs.opensafely.org/outputs/output-checking/) | Documents independent trained output checkers and approval, revision or rejection of individual outputs before release. | A practical human-review comparison. Track computation, review and actual release as separate events. |
+| 15 | Overton et al. (2026), Studies in Health Technology and Informatics. [Differential Privacy in FDPG Cohort Discovery](https://doi.org/10.3233/SHTI260444) | Reports protected feasibility counts in a federated clinical setting and describes its scope as per-query protection. | A close clinical implementation comparison. A study of cumulative patient-level loss over all releases would cover a different guarantee and evaluation unit. |
+
+## 4. What is the cost for rare groups and clinical answers?
+
+| ID | Source | What it establishes | How to use it here |
+| --- | --- | --- | --- |
+| 16 | Gieser et al. (2025), JAMIA Open. [Collaborative Research with Differential Privacy](https://doi.org/10.1093/jamiaopen/ooaf144) | Reanalyses a real multi-hospital cancer-diagnosis question with conventional and protected queries. Broader time aggregation retained some patterns and changed uncertainty relative to finer outputs. | Strong clinical comparator for the utility trade-off. Report whether a rare subgroup or narrow window can still answer the prespecified clinical question, alongside its uncertainty and any coarser alternative. |
+| 17 | Pujol et al. (2020), FAT*. [Fair Decision Making Using Privacy-Protected Data](https://doi.org/10.1145/3351095.3372872) | Shows that effects of protected aggregate statistics can differ across groups in downstream public allocation decisions. | Use as motivation for group-stratified utility evaluation. The evidence concerns public allocation, so conclusions for rare clinical cohorts require direct validation. |
+| 18 | ICH (2019), harmonised guideline. [E9(R1) Estimands and Sensitivity Analysis](https://ich.org/guidelines/e9-r1/) | Separates a precisely defined clinical question from its estimator and supporting assumptions in trials. | Apply this distinction by analogy to observational summaries. If budget depletion or coarsening changes the eligible population, grouping or time window, record that change and score the original clinical request separately. |
+
+| 23 | Koskela, Tobaben and Honkela (2023), ICLR. [Individual Privacy Accounting with Gaussian Differential Privacy](https://arxiv.org/html/2209.15596v2#S6) | Tests an individual filter in MIMIC-III phenotype classification. More similar privacy parameters across evaluated groups coincided with larger differences in model accuracy. | Medical evidence that more equal privacy loss can coexist with less equal utility. This study evaluates model training. Repeated release needs a direct test. |
+
+## 5. How do consent and compensation fit?
+
+| ID | Source | What it establishes | How to use it here |
+| --- | --- | --- | --- |
+| 19 | Kaye et al. (2015), European Journal of Human Genetics. [Dynamic Consent](https://doi.org/10.1038/ejhg.2014.71) | Proposes a participant-facing interface for managing preferences in longitudinal research. | Useful governance background for approved preferences or exceptions. Discuss institutional review and participant expectations separately from the mathematical privacy accounting. |
+| 20 | Li, Li, Miklau and Suciu (2017), Communications of the ACM. [A Theory of Pricing Private Data](https://doi.org/10.1145/3139457) | Develops a theoretical framework for paying for private query answers and compensating data contributors. | A proper citation for why the idea exists. Clinical acceptability, patient preferences and operating economics need empirical evidence of their own. |
+| 21 | Xiong, Post, Jiang and Ohno-Machado (2021), PCORI final research report. [pSHARE](https://www.ncbi.nlm.nih.gov/books/NBK599332/?report=classic) | Builds protected clinical registries from private and consented data, studies fine-grained patient preferences, and evaluates the toolkit with public and clinical warehouse data. | Read alongside the two individual-accounting landmarks. Its registry design and evaluation are directly relevant. Establishing a cumulative release guarantee for an interactive gatekeeper is a separate question. |
+
+## 6. Recent work to follow
+
+| ID | Source | Verification status | Why it is relevant |
+| --- | --- | --- | --- |
+| 22 | Liu et al. (2026), NeurIPS spotlight listing. [Adaptive Target-Charging with Privacy Filters and Individual Accounting](https://nips.cc/virtual/2026/poster/155450) | Conference listing and authorship were verified. The full manuscript was unavailable in this review. | Prioritise it when checking novelty claims about individual accounting and adaptive privacy filters. Confirm assumptions and results from the full paper before relying on them. |
